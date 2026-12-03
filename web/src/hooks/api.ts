@@ -32,6 +32,8 @@ export interface PublicSite {
   siteName: string;
   siteDesc: string;
   ownerName: string;
+  /** 站长标识：站长评论/回复在名称后显示这个文字 */
+  ownerTag: string;
   linksOn: boolean;
   guestbookOn: boolean;
   aboutOn: boolean;

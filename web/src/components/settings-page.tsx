@@ -103,6 +103,7 @@ export function SettingsPage() {
         siteName: s.siteName,
         siteDesc: s.siteDesc,
         ownerName: s.ownerName,
+        ownerTag: s.ownerTag,
         linksOn: s.linksOn,
         guestbookOn: s.guestbookOn,
         aboutOn: s.aboutOn,
@@ -224,6 +225,15 @@ export function SettingsPage() {
             placeholder="站长"
             value={s.ownerName}
             onChange={(e: ChangeEvent<HTMLInputElement>) => set({ ownerName: e.target.value })}
+          />
+        </div>
+        <div className="field">
+          <label htmlFor="set-owner-tag">站长标识（站长的评论与回复在名称后显示这个文字）</label>
+          <input
+            id="set-owner-tag"
+            placeholder="站长"
+            value={s.ownerTag}
+            onChange={(e: ChangeEvent<HTMLInputElement>) => set({ ownerTag: e.target.value })}
           />
         </div>
         <div className="field">

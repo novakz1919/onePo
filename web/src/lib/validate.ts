@@ -13,6 +13,7 @@ export const LINK_AVATAR_MAX = 500;
 export const SITE_NAME_MAX = 100;
 export const SITE_DESC_MAX = 200;
 export const OWNER_NAME_MAX = 50;
+export const OWNER_TAG_MAX = 20;
 export const ABOUT_MD_MAX = 20000;
 export const LINKS_FOOT_MAX = 2000;
 export const GUESTBOOK_INTRO_MAX = 200;
@@ -154,6 +155,7 @@ export const SITE_STRING_FIELDS = [
   "siteName",
   "siteDesc",
   "ownerName",
+  "ownerTag",
   "aboutMd",
   "linksFoot",
   "guestbookIntro",
@@ -170,6 +172,7 @@ const SITE_STRING_MAX: Record<(typeof SITE_STRING_FIELDS)[number], number> = {
   siteName: SITE_NAME_MAX,
   siteDesc: SITE_DESC_MAX,
   ownerName: OWNER_NAME_MAX,
+  ownerTag: OWNER_TAG_MAX,
   aboutMd: ABOUT_MD_MAX,
   linksFoot: LINKS_FOOT_MAX,
   guestbookIntro: GUESTBOOK_INTRO_MAX,

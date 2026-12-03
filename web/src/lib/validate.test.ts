@@ -9,6 +9,7 @@ import {
   LINK_NAME_MAX,
   LINK_URL_MAX,
   NAME_MAX,
+  OWNER_TAG_MAX,
   POST_TITLE_MAX,
   SITE_DESC_MAX,
   WEBSITE_MAX,
@@ -261,6 +262,11 @@ test("parseSitePatch: 字符串字段类型错/超长拒绝", () => {
 
 // 契约：smtpPass 是唯一允许显式 null 的字符串字段（null = 清除已存密码），
 // 空串 = 不修改（见 lib/settings.ts applySitePatch）；其他字段传 null 属非法输入。
+test("parseSitePatch: ownerTag 合法/超长拒绝（v10 站长标识）", () => {
+  assert.deepEqual(parseSitePatch({ ownerTag: "站长" }), { ownerTag: "站长" });
+  assert.equal(parseSitePatch({ ownerTag: "x".repeat(OWNER_TAG_MAX + 1) }), "设置参数过长");
+});
+
 test("parseSitePatch: smtpPass: null 透传为 null（清除密码），空串保留在 patch 中", () => {
   assert.deepEqual(parseSitePatch({ smtpPass: null }), { smtpPass: null });
   const patch = parseSitePatch({ smtpPass: "" });

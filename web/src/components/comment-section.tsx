@@ -203,6 +203,8 @@ function CommentRow({
   const replyTargetNo = isReply ? noOf(c.replyToId ?? c.parentId ?? parentTopId) : null;
   // 站长评论/回复一律用站点 logo 当头像；游客用 Gravatar
   const logoUrl = site?.logoUrl ?? null;
+  // v10：站长评论/回复在名称后显示「站长标识」胶囊（设置页可改）
+  const ownerTag = site?.ownerTag || "站长";
   const nameEl = c.website ? (
     <a className="c-name" href={c.website} target="_blank" rel="nofollow noopener noreferrer">
       {c.name}
@@ -210,6 +212,7 @@ function CommentRow({
   ) : (
     <span className="c-name">{c.name}</span>
   );
+  const ownerTagEl = c.isAdmin ? <span className="c-tag">{ownerTag}</span> : null;
   const avatar = (
     <Avatar
       name={c.name}
@@ -229,7 +232,10 @@ function CommentRow({
       )}
       <div className="c-body">
         <div className="c-meta">
-          {nameEl}
+          <span className="c-meta-left">
+            {nameEl}
+            {ownerTagEl}
+          </span>
           <span className="tree-no">{no}</span>
           {isReply && <span className="tree-reply-to">回复 {replyTargetNo}</span>}
           <span className="c-time">

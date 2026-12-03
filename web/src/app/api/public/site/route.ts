@@ -15,6 +15,7 @@ export async function GET(): Promise<Response> {
       siteName: settings.siteName,
       siteDesc: settings.siteDesc,
       ownerName: settings.ownerName,
+      ownerTag: settings.ownerTag,
       linksOn: settings.linksOn,
       guestbookOn: settings.guestbookOn,
       aboutOn: settings.aboutOn,

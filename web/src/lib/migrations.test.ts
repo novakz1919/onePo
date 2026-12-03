@@ -18,6 +18,7 @@ const MIGRATION_FILES = [
   "0003_reply_to.sql",
   "0004_rate_limit_and_indexes.sql",
   "0005_post_title.sql",
+  "0006_owner_tag.sql",
 ];
 
 function loadDb() {
@@ -82,6 +83,10 @@ test("迁移链按序应用成功（全新环境一次建齐）", () => {
   // 0002 的种子保留、0004 的新索引存在、冗余索引已删
   const theme = db.prepare("SELECT value FROM settings WHERE key = 'theme'").get() as { value: string } | undefined;
   assert.equal(theme?.value, "light");
+
+  // 0006：站长标识默认「站长」（v10）
+  const ownerTag = db.prepare("SELECT value FROM settings WHERE key = 'owner_tag'").get() as { value: string } | undefined;
+  assert.equal(ownerTag?.value, "站长");
 
   const indexes = indexNames(db);
   for (const idx of [

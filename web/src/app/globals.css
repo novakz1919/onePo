@@ -320,6 +320,10 @@ a.pg:hover, a.pg-nav:hover:not([aria-disabled="true"]) { background: var(--bg2);
 .c-meta { display: flex; align-items: baseline; justify-content: flex-start; gap: 8px; }
 .c-name { font-size: 13.5px; font-weight: 600; }
 a.c-name:hover { text-decoration: underline; text-underline-offset: 3px; }
+/* v10：站长评论/回复的名称后标识（文字由设置页「站长标识」决定） */
+.c-meta-left { display: inline-flex; align-items: baseline; gap: 6px; min-width: 0; }
+.c-tag { font-size: 11px; font-weight: 600; color: var(--muted); border: 1px solid var(--border-strong);
+  border-radius: 999px; padding: 1px 7px; line-height: 18px; white-space: nowrap; }
 .gravatar-link { flex: none; border-radius: 999px; line-height: 0; }
 .c-time { font-size: 12px; color: var(--muted); flex: none; margin-left: auto; }
 .c-text { font-size: 14.5px; line-height: 1.6; margin-top: 2px; word-break: break-word; }
