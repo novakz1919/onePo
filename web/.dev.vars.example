@@ -1,0 +1,6 @@
+# 复制为 .dev.vars（仅本地开发使用；生产环境严禁设置这两个旁路）
+ADMIN_BYPASS=1
+TURNSTILE_BYPASS=1
+
+# 可选：与云端一致的 Turnstile secret 时走真实校验（本地一般不需要）
+# TURNSTILE_SECRET=1x0000000000000000000000000000000AA

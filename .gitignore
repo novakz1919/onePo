@@ -1,0 +1,9 @@
+# OS / 编辑器
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# 本地临时目录与日志
+.tmp/
+*.log

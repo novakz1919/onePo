@@ -1,0 +1,44 @@
+{
+  "name": "web",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "opennextjs-cloudflare dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.worker.json --noEmit",
+    "test": "tsx --test \"src/**/*.test.ts\"",
+    "preview": "opennextjs-cloudflare preview",
+    "check:smtp-bundle": "node scripts/check-smtp-bundle.mjs",
+    "deploy": "npm run lint && npm run typecheck && npm run test && opennextjs-cloudflare build && node scripts/check-smtp-bundle.mjs && npx wrangler d1 migrations apply DB --remote && opennextjs-cloudflare deploy"
+  },
+  "dependencies": {
+    "next": "15.5.29",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "react-markdown": "^10.1.0",
+    "rehype-sanitize": "^6.0.0",
+    "remark-gfm": "^4.0.1"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261123.1",
+    "@eslint/eslintrc": "^3",
+    "@opennextjs/cloudflare": "^1.20.18",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "15.5.29",
+    "tsx": "^4.19.0",
+    "typescript": "^5",
+    "wrangler": "^4.166.0"
+  },
+  "overrides": {
+    "postcss": "^8.5.23"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true,
+    "workerd@1.20261119.1": true
+  }
+}

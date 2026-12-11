@@ -1,0 +1,46 @@
+// 部署前替换以下占位值（详见 docs/DEPLOY.md）：
+//   - routes[0].pattern              你的域名（已托管在 Cloudflare）
+//   - d1_databases[0].database_id    `npx wrangler d1 create onepo-db` 输出的 ID
+//   - vars.TURNSTILE_SITE_KEY        Turnstile widget 的 Site Key（公开值）
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "onepo",
+	"main": "custom-worker.ts",
+	"compatibility_date": "2025-01-01",
+	"compatibility_flags": [
+		"nodejs_compat"
+	],
+	"workers_dev": false,
+	"routes": [
+		{
+			"pattern": "example.com",
+			"custom_domain": true
+		}
+	],
+	"assets": {
+		"directory": ".open-next/assets",
+		"binding": "ASSETS"
+	},
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "onepo-db",
+			"database_id": "00000000-0000-0000-0000-000000000000",
+			"migrations_dir": "migrations"
+		}
+	],
+	"r2_buckets": [
+		{
+			"binding": "R2",
+			"bucket_name": "onepo-assets"
+		}
+	],
+	"triggers": {
+		"crons": [
+			"0 * * * *"
+		]
+	},
+	"vars": {
+		"TURNSTILE_SITE_KEY": "YOUR_TURNSTILE_SITE_KEY"
+	}
+}
